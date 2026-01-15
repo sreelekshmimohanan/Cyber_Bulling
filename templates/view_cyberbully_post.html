@@ -1,0 +1,60 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <section class="contact-section" id="posts" style="padding: 60px 0; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); min-height: 100vh;">
+        <div class="section-header">
+            <h2 class="section-title" style="color: #fff; font-size: 2.5rem; margin-bottom: 10px;">⚠️ Flagged Content</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.8); font-size: 1.1rem;">Posts identified as containing cyberbullying, sexism, or racism.</p>
+        </div>
+
+        <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 20px;">
+            {% for post in posts %}
+            <div class="post-card" style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 25px; margin-bottom: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); border-left: 5px solid #ff6b6b;">
+                <div class="post-header" style="display: flex; align-items: center; margin-bottom: 15px;">
+                    <div class="user-avatar" style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 1.5rem; color: #fff;">
+                        {{ post.uid.name|slice:":1"|upper }}
+                    </div>
+                    <div class="user-info">
+                        <h4 style="margin: 0; color: #333; font-size: 1.1rem; font-weight: 600;">{{ post.uid.name }}</h4>
+                        <p style="margin: 0; color: #666; font-size: 0.9rem;">{{ post.date_created|date:"M d, Y H:i" }}</p>
+                    </div>
+                </div>
+                <div class="post-content" style="margin-bottom: 15px;">
+                    <p style="margin: 0; color: #333; line-height: 1.6; font-size: 1rem;">{{ post.content }}</p>
+                </div>
+                <div class="post-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="result-badge" style="padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;
+                        {% if post.result == 'cyberbullying' %}
+                        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: #fff;
+                        {% elif post.result == 'sexism' %}
+                        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #fff;
+                        {% elif post.result == 'racism' %}
+                        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333;
+                        {% else %}
+                        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: #fff;
+                        {% endif %}">
+                        {{ post.result }}
+                    </div>
+                    <div class="post-actions" style="display: flex; gap: 10px;">
+                        {% if request.session.staff_id %}
+                        <a href="{% url 'delete_post' post.id %}" onclick="return confirm('Are you sure you want to delete this post?')" style="background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%); color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; text-decoration: none;">🗑️ Delete</a>
+                        {% endif %}
+                        <button style="background: none; border: none; color: #666; cursor: pointer; padding: 5px; border-radius: 50%; transition: all 0.3s;">🚨</button>
+                        <button style="background: none; border: none; color: #666; cursor: pointer; padding: 5px; border-radius: 50%; transition: all 0.3s;">📞</button>
+                        <button style="background: none; border: none; color: #666; cursor: pointer; padding: 5px; border-radius: 50%; transition: all 0.3s;">🛡️</button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-posts" style="background: rgba(255,255,255,0.95); border-radius: 15px; padding: 40px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1);">
+                <div style="font-size: 3rem; margin-bottom: 20px;">✅</div>
+                <h3 style="margin: 0 0 10px 0; color: #333;">No flagged content</h3>
+                <p style="margin: 0; color: #666;">Great! No posts have been identified as containing harmful content.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+{% endblock %}

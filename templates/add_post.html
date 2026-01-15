@@ -1,0 +1,31 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <section class="contact-section" id="add_post">
+        <div class="section-header">
+            <h2 class="section-title">Add Post</h2>
+            <p class="section-subtitle">Share your thoughts or content for analysis.</p>
+        </div>
+
+        <div class="contact-container">
+            <form class="contact-form" id="addPostForm" method="post" action="{% url 'add_post' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="content">Post Content</label>
+                    <textarea id="content" name="content" rows="6" placeholder="Enter your post content here..." required></textarea>
+                </div>
+
+                
+                <button type="submit" class="submit-btn">Add Post</button>
+                <p style="margin-top:12px;">Need to update profile? <a href="{% url 'profile' %}">Go to Profile</a></p>
+            </form>
+        </div>
+    </section>
+
+
+
+       {% include 'footer.html' %}
+
+  {% endblock %}

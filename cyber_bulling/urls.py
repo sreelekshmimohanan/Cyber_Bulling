@@ -31,11 +31,21 @@ urlpatterns = [
     path('addlogin/', views.addlogin, name='addlogin'),
 
     path('v_users/', views.v_users, name='v_users'),
+    path('view_users/', views.v_users, name='view_users'),
+    path('block_user/<int:user_id>/', views.block_user, name='block_user'),
+    path('unblock_user/<int:user_id>/', views.unblock_user, name='unblock_user'),
+    path('manage_staff/', views.manage_staff, name='manage_staff'),
+    path('add_staff/', views.add_staff, name='add_staff'),
 
     path('profile/', views.profile, name='profile'),
 
     path('upload/', views.upload, name='upload'),
     path('addupload/', views.addupload, name='addupload'),
+    path('add_post/', views.add_post, name='add_post'),
+    path('view_post/', views.view_post, name='view_post'),
+    path('view_cyberbully_post/', views.view_cyberbully_post, name='view_cyberbully_post'),
+    path('view_flagged_post/', views.view_cyberbully_post, name='view_flagged_post'),
+    path('delete_post/<int:post_id>/', views.delete_post, name='delete_post'),
     path('viewresult/', views.viewresult, name='viewresult'),
 
     path('logout/', views.logout, name='logout'),
