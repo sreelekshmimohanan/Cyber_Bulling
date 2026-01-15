@@ -1,6 +1,8 @@
 {% load static %}
 {% block content %}
 
+<br><br><br><br>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,14 +41,24 @@ https://templatemo.com/tm-600-prism-flux
                 {% if request.session.admin %}
                 <li><a href="{% url 'index' %}" class="nav-link active">Home</a></li>
                 <li><a href="{% url 'v_users' %}" class="nav-link">ViewUser</a></li>
+                <li><a href="{% url 'manage_staff' %}" class="nav-link">Manage Staff</a></li>
+                <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+
+                {% elif request.session.staff_id %}
+                <li><a href="{% url 'index' %}" class="nav-link active">Home</a></li>
+                <li><a href="{% url 'view_users' %}" class="nav-link">View Users</a></li>
+                <li><a href="{% url 'view_flagged_post' %}" class="nav-link">Flagged Content</a></li>
+                <!-- <li><a href="{% url 'viewresult' %}" class="nav-link">Results</a></li> -->
                 <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
 
                 {% elif request.session.uid %}
-                                <li><a href="{% url 'index' %}" class="nav-link active">Home</a></li>
-
+                <li><a href="{% url 'index' %}" class="nav-link active">Home</a></li>
                 <li><a href="{% url 'profile' %}" class="nav-link">Profile</a></li>
-                                <li><a href="{% url 'upload' %}" class="nav-link">Upload</a></li>
-                                <li><a href="{% url 'viewresult' %}" class="nav-link">Result</a></li>
+                <li><a href="{% url 'add_post' %}" class="nav-link">Add Post</a></li>
+                <li><a href="{% url 'view_post' %}" class="nav-link">View Post</a></li>
+                <li><a href="{% url 'view_cyberbully_post' %}" class="nav-link">Cyberbully posts</a></li>
+                <!-- <li><a href="{% url 'upload' %}" class="nav-link">Upload</a></li>
+                <li><a href="{% url 'viewresult' %}" class="nav-link">Result</a></li>-->
 
                 <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
                 {% else %}

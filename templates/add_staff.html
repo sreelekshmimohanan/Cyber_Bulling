@@ -1,0 +1,56 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <section class="contact-section" id="add_staff">
+        <div class="section-header">
+            <h2 class="section-title">👤 Add New Staff</h2>
+            <p class="section-subtitle">Add a new staff member to the system.</p>
+        </div>
+
+        <div class="contact-container">
+            <form class="contact-form" id="addStaffForm" method="post" action="{% url 'add_staff' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone_number">Phone Number</label>
+                    <input type="tel" id="phone_number" name="phone_number" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="Staff">Staff</option>
+                        <option value="Moderator">Moderator</option>
+                        <option value="Supervisor">Supervisor</option>
+                        <option value="Manager">Manager</option>
+                    </select>
+                </div>
+
+                {% if message %}
+                <div class="form-error" style="color:#ff6b6b; margin-bottom:12px;">{{ message }}</div>
+                {% endif %}
+
+                <button type="submit" class="submit-btn">Add Staff Member</button>
+                <p style="margin-top:12px;"><a href="{% url 'manage_staff' %}">← Back to Staff Management</a></p>
+            </form>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+{% endblock %}
