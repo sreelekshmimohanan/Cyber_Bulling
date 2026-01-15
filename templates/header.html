@@ -1,0 +1,71 @@
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Bulling</title>
+    <link rel="stylesheet" href="{% static 'templatemo-prism-flux.css' %}">
+<!-- 
+
+TemplateMo 600 Prism Flux
+
+https://templatemo.com/tm-600-prism-flux
+
+-->
+</head>
+<body>
+    <!-- Loading Screen -->
+    
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="{% url 'index' %}" class="logo">
+                <div class="logo-icon">
+                    <div class="logo-prism">
+                        <div class="prism-shape"></div>
+                    </div>
+                </div>
+                <span class="logo-text">
+                    <span class="prism">PRISM</span>
+                    <span class="flux">FLUX</span>
+                </span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                {% if request.session.admin %}
+                <li><a href="{% url 'index' %}" class="nav-link active">Home</a></li>
+                <li><a href="{% url 'v_users' %}" class="nav-link">ViewUser</a></li>
+                <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+
+                {% elif request.session.uid %}
+                                <li><a href="{% url 'index' %}" class="nav-link active">Home</a></li>
+
+                <li><a href="{% url 'profile' %}" class="nav-link">Profile</a></li>
+                                <li><a href="{% url 'upload' %}" class="nav-link">Upload</a></li>
+                                <li><a href="{% url 'viewresult' %}" class="nav-link">Result</a></li>
+
+                <li><a href="{% url 'logout' %}" class="nav-link">Logout</a></li>
+                {% else %}
+                
+                <li><a href="{% url 'index' %}" class="nav-link active">Home</a></li>
+
+
+                <li><a href="{% url 'register' %}" class="nav-link">Register</a></li>
+                <li><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                {% endif %}
+            </ul>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+
+{% endblock %}

@@ -1,0 +1,33 @@
+
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <section class="contact-section" id="users">
+        <div class="section-header">
+            <h2 class="section-title">Registered Users</h2>
+            <p class="section-subtitle">All user profiles displayed in a clean card layout.</p>
+        </div>
+
+        <div class="stats-grid">
+            {% for user in result %}
+            <div class="stat-card user-card">
+                <div class="stat-icon">👤</div>
+                <h3 class="stat-label" style="margin:0;">{{ user.name }}</h3>
+                <p class="stat-description" style="margin-top:8px;">Email: {{ user.email }}</p>
+                <p class="stat-description">Phone: {{ user.phone_number }}</p>
+            </div>
+            {% empty %}
+            <div class="stat-card">
+                <div class="stat-icon">ℹ️</div>
+                <p class="stat-description">No users found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+
+
+       {% include 'footer.html' %}
+
+  {% endblock %}

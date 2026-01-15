@@ -1,0 +1,35 @@
+
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <section class="contact-section" id="upload">
+        <div class="section-header">
+            <h2 class="section-title">Upload Content</h2>
+            <p class="section-subtitle">Submit a file for analysis.</p>
+        </div>
+
+        <div class="contact-container">
+            <form class="contact-form" id="uploadForm" method="post" action="{% url 'addupload' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="uploadfile">Select File</label>
+                    <input type="file" id="uploadfile" name="uploadfile" required>
+                </div>
+
+                {% if message %}
+                <div class="form-error" style="color:#ff6b6b; margin-bottom:12px;">{{ message }}</div>
+                {% endif %}
+
+                <button type="submit" class="submit-btn">Upload</button>
+                <p style="margin-top:12px;">Need to update profile? <a href="{% url 'profile' %}">Go to Profile</a></p>
+            </form>
+        </div>
+    </section>
+
+
+
+       {% include 'footer.html' %}
+
+  {% endblock %}

@@ -1,0 +1,34 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <section class="contact-section" id="profile">
+        <div class="section-header">
+            <h2 class="section-title">Your Profile</h2>
+            <p class="section-subtitle">Account details and activity overview.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card user-card" style="grid-column: span 2;">
+                <div class="stat-icon">👤</div>
+                <h3 class="stat-label" style="margin:0;">{{ user.name }}</h3>
+                <p class="stat-description" style="margin-top:8px;">Email: {{ user.email }}</p>
+                <p class="stat-description">Phone: {{ user.phone_number }}</p>
+
+                <div style="margin-top:16px; display:flex; gap:12px;">
+                    <a href="{% url 'upload' %}" class="submit-btn" style="text-decoration:none;">Upload Content</a>
+                    <a href="{% url 'logout' %}" class="submit-btn" style="text-decoration:none; background: var(--accent-cyan);">Logout</a>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number">{{ user.uploadtable_set.count }}</div>
+                <div class="stat-label">Total Uploads</div>
+                <p class="stat-description">All files you've uploaded for analysis.</p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+{% endblock %}

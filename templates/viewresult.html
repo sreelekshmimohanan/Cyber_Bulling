@@ -1,0 +1,38 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <section class="contact-section" id="results">
+        <div class="section-header">
+            <h2 class="section-title">Analysis Results</h2>
+            <p class="section-subtitle">Your uploaded files and their current status.</p>
+        </div>
+
+        <div class="stats-grid">
+            {% for item in uploads %}
+            <div class="stat-card" style="position:relative;">
+                <div class="stat-icon">📄</div>
+                <h3 class="card-title" style="margin:0;">{{ item.uploadfile.name|cut:"uploads/" }}</h3>
+                {% if request.session.admin %}
+                <p class="stat-description" style="margin-top:6px;">User: {{ item.uid.name }} ({{ item.uid.email }})</p>
+                {% endif %}
+                <p class="stat-description" style="margin-top:6px;">Status:
+                    <span style="padding:4px 10px; border-radius:16px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);">
+                        {{ item.result }}
+                    </span>
+                </p>
+                <div style="margin-top:12px; display:flex; gap:12px;">
+                    <a href="{{ item.uploadfile.url }}" target="_blank" class="submit-btn" style="text-decoration:none;">View File</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="stat-card">
+                <div class="stat-icon">ℹ️</div>
+                <p class="stat-description">No uploads found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+{% endblock %}
